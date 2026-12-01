@@ -19,8 +19,8 @@ jobs:
     steps:
       - name: print environment vars
         run: env
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: 'npm'
@@ -35,7 +35,7 @@ jobs:
     steps:
       - name: print environment vars
         run: env
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: run an ls -l
         run: ls -lR
         working-directory: '${{ github.workspace }}'
@@ -71,7 +71,7 @@ jobs:
       contents: write
     steps:
       - name: Merge
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           github-token: ${{ github.token }}
           script: |
