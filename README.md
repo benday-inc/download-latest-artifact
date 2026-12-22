@@ -1,9 +1,9 @@
-![build-test](https://github.com/benday-inc/download-latest-artifact/workflows/build-test/badge.svg)
+[![build-test](https://github.com/benday-inc/download-latest-artifact/actions/workflows/test.yml/badge.svg)](https://github.com/benday-inc/download-latest-artifact/actions/workflows/test.yml)
 
-# Download an artifact from a github workflow
+# Download the latest artifact from a GitHub workflow
 
 Written by Benjamin Day  
-Pluralsight Author | Microsoft MVP | Scrum.org Professional Scrum Trainer  
+Pluralsight Author | Microsoft MVP  
 https://www.benday.com  
 https://www.honestcheetah.com  
 info@benday.com  
@@ -11,7 +11,7 @@ YouTube: https://www.youtube.com/@_benday
 
 *Got ideas for GitHub Actions you'd like to see? Found a bug? Let us know by submitting an issue https://github.com/benday-inc/download-latest-artifact/issues. Want to contribute? Submit a pull request.*
 
-This action helps you to download an artifact from another github workflow.  The out-of-the-box download artifact action from github only allows you to download artifacts from a job in the current workflow.  This action gets around this restriction.  The workflow can even be hosted in another github account.  
+This action helps you to download an artifact from another GitHub workflow.  The out-of-the-box download artifact action from GitHub only allows you to download artifacts from a job in the current workflow.  This action gets around this restriction.  The workflow can even be hosted in another GitHub account.  
 
 The action downloads the latest artifact from the last successful workflow run executed against the provided branch.  Failed workflow runs are ignored.  Workflow runs against branches other than the supplied branch are ignored.  
 
@@ -36,11 +36,13 @@ To download an artifact from a workflow:
      repository_owner: 'benday'
      repository_name: 'actionsdemo'
      workflow_name: 'my-workflow'
-     branch_name: 'master'
+     branch_name: 'main'
      artifact_name: 'build-output'
      download_path: '${{ github.workspace }}/temp'
      download_filename: 'actionsdemo-artifact.zip'
 ```
+
+The token only needs read access to GitHub Actions on the repository that has the artifact: the action lists that repository's workflows, workflow runs and artifacts, then downloads the artifact zip. If the artifact is in the same repository as the running workflow, the built-in `${{ secrets.GITHUB_TOKEN }}` is enough as long as the job has the `actions: read` permission. For any other repository, use a personal access token: fine-grained with read-only Actions permission on that repository, or classic with the `repo` scope.
 
 ----
 ## Action Spec:
@@ -49,7 +51,7 @@ To download an artifact from a workflow:
 - None
 
 ### Inputs
-- `token` - github token for the target repository
+- `token` - GitHub token for the target repository
 - `repository_owner` - name of the repository account owner
 - `repository_name` - name of the repository
 - `workflow_name` - name of the workflow that created the artifact
@@ -60,3 +62,10 @@ To download an artifact from a workflow:
 
 ### Outputs
 - None
+
+## Other GitHub Actions from Benjamin Day Consulting
+
+- [deploy-ef-core-migration](https://github.com/benday-inc/deploy-ef-core-migration): deploy EF Core migrations from compiled DLLs
+- [set-property-value-in-appsettings](https://github.com/benday-inc/set-property-value-in-appsettings): set a property value in a JSON file
+- [edit-dbconnstr-in-appsettings](https://github.com/benday-inc/edit-dbconnstr-in-appsettings): set a connection string in appsettings.json
+- [download-artifact](https://github.com/benday-inc/download-artifact): download an artifact from a specific workflow run
