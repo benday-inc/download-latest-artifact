@@ -5,7 +5,7 @@
 Written by Benjamin Day  
 Pluralsight Author | Microsoft MVP  
 https://www.benday.com  
-https://www.honestcheetah.com  
+https://www.benday.com/honest-cheetah  
 info@benday.com  
 YouTube: https://www.youtube.com/@_benday  
 
